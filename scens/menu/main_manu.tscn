@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://cavd327t7mb6n"]
+
+[ext_resource type="Script" path="res://scripts/menu/menu.gd" id="1_4pqr7"]
+[ext_resource type="Texture2D" uid="uid://0bqrxpbj5m6o" path="res://sprites/basura/file-kSih08Hnqotn78GmPS27Tiet.webp" id="1_k3r6t"]
+[ext_resource type="AudioStream" uid="uid://8rsehepv7a44" path="res://sounds/menu/01. Main Theme.mp3" id="2_bols2"]
+[ext_resource type="Script" path="res://scripts/menu/main_manu_music.gd" id="3_kksao"]
+
+[node name="Main_manu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4pqr7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(576, 324)
+scale = Vector2(0.642857, 0.632813)
+texture = ExtResource("1_k3r6t")
+
+[node name="play" type="Button" parent="CanvasLayer"]
+offset_left = 480.0
+offset_top = 77.0
+offset_right = 721.0
+offset_bottom = 156.0
+text = "PLAY"
+
+[node name="load" type="Button" parent="CanvasLayer"]
+offset_left = 888.0
+offset_top = 424.0
+offset_right = 1076.0
+offset_bottom = 477.0
+text = "LOAD"
+
+[node name="exit" type="Button" parent="CanvasLayer"]
+offset_left = 475.0
+offset_top = 578.0
+offset_right = 677.0
+offset_bottom = 635.0
+text = "EXIT"
+
+[node name="settings" type="Button" parent="CanvasLayer"]
+offset_left = 67.0
+offset_top = 434.0
+offset_right = 300.0
+offset_bottom = 506.0
+text = "SETTINGS"
+
+[node name="main_manu_music2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_bols2")
+script = ExtResource("3_kksao")
+
+[connection signal="pressed" from="CanvasLayer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/exit" to="." method="_on_exit_pressed"]
